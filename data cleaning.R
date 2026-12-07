@@ -42,3 +42,8 @@ telco$Churn <- as.factor(telco$Churn)
  
 # Checking to see if the data types have been updated
 str(telco)
+
+# Here i removed the unnecessary identifier customerID as it is not a predictor 
+#value, and it may cause the models to learn patterns that defer from the pattern
+#that recognises why customers leave
+telco_model <- telco[, !names(telco) %in% "customerID"]
