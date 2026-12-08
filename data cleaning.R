@@ -43,6 +43,23 @@ telco$Churn <- as.factor(telco$Churn)
 # Checking to see if the data types have been updated
 str(telco)
 
+# Getting the variables which caused NA coefficients in glm and the warning
+# "variables are collinear" in LDA model because they have perfect collinearity.
+no_internet_cols <- c("OnlineSecurity", "OnlineBackup", "DeviceProtection",
+                      "TechSupport", "StreamingTV", "StreamingMovies")
+
+#Replacing "No internet service" with just "No"
+for (col in no_internet_cols) {
+  levels(telco[[col]])[levels(telco[[col]]) == "No internet service"] <- "No"
+}
+
+#Replacing "No phone service" with just "No"
+levels(telco$MultipleLines)[levels(telco$MultipleLines) == "No phone service"] <- "No"
+
+# Making sure the columns have 2 levels
+str(telco)
+
+
 # Here i removed the unnecessary identifier customerID as it is not a predictor 
 #value, and it may cause the models to learn patterns that defer from the pattern
 #that recognises why customers leave
