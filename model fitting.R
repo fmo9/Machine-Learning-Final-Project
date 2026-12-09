@@ -111,3 +111,31 @@ confusionMatrix(nn_pred, testing_data$Churn, positive = "Yes")
 
 nn_roc <- roc(testing_data$Churn, nn_prob, levels = c("No", "Yes"), direction = "<")
 auc(nn_roc)
+
+#Here we will compare all of the models as they have been successfully fitted
+#in a table
+
+# Retrieving and saving all models confusion matrix
+log_cm <- confusionMatrix(log_pred, testing_data$Churn, positive = "Yes")
+lda_cm <- confusionMatrix(lda_pred$class, testing_data$Churn, positive = "Yes")
+rf_cm  <- confusionMatrix(rf_pred, testing_data$Churn, positive = "Yes")
+nn_cm  <- confusionMatrix(nn_pred, testing_data$Churn, positive = "Yes")
+cms <- list(log_cm, lda_cm, rf_cm, nn_cm)
+
+# using the model results to construct the table
+model_comparison <- data.frame(
+  Model = c("GLM", "LDA", "Random Forest", "Neural Network"),
+  Accuracy          = sapply(cms, function(cm) cm$overall["Accuracy"]),
+  Sensitivity       = sapply(cms, function(cm) cm$byClass["Sensitivity"]),
+  Specificity       = sapply(cms, function(cm) cm$byClass["Specificity"]),
+  Balanced_Accuracy = sapply(cms, function(cm) cm$byClass["Balanced Accuracy"]),
+  AUC = c(as.numeric(auc(log_roc)), as.numeric(auc(lda_roc)),
+          as.numeric(auc(rf_roc)),  as.numeric(auc(nn_roc)))
+)
+model_comparison[, -1] <- round(model_comparison[, -1], 4)
+
+model_comparison
+
+# Here i am creating a folder that may not exsist so others can run the code too
+dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)
+write.csv(model_comparison, "results/tables/model_comparison.csv", row.names = FALSE)
