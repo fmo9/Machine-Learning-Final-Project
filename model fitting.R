@@ -139,3 +139,22 @@ model_comparison
 # Here i am creating a folder that may not exsist so others can run the code too
 dir.create("results/tables", recursive = TRUE, showWarnings = FALSE)
 write.csv(model_comparison, "results/tables/model_comparison.csv", row.names = FALSE)
+
+
+#Adding ROC plot for visualisation discussion in report
+
+dir.create("results/figures", recursive = TRUE, showWarnings = FALSE)
+
+png("results/figures/roc_curves.png", width = 900, height = 800, res = 130)
+plot(log_roc, col = "pink", lwd = 2, legacy.axes = TRUE,
+     main = "ROC curves on the test set")
+plot(lda_roc, col = "yellow",      lwd = 2, add = TRUE)
+plot(rf_roc,  col = "green", lwd = 2, add = TRUE)
+plot(nn_roc,  col = "orange",       lwd = 2, add = TRUE)
+legend("bottomright", lwd = 2,
+       col = c("pink", "yellow", "green", "orange"),
+       legend = c(sprintf("GLM (AUC = %.3f)",            auc(log_roc)),
+                  sprintf("LDA (AUC = %.3f)",            auc(lda_roc)),
+                  sprintf("Random Forest (AUC = %.3f)",  auc(rf_roc)),
+                  sprintf("Neural Network (AUC = %.3f)", auc(nn_roc))))
+dev.off()
