@@ -36,3 +36,23 @@ confusionMatrix(lda_pred$class, testing_data$Churn, positive = "Yes")
 
 lda_roc <- roc(testing_data$Churn, lda_prob, levels = c("No", "Yes"), direction = "<")
 auc(lda_roc)
+
+# Fitting model 3 Random forest which is the machine learning model
+library(randomForest)
+
+set.seed(2026)
+
+rf_model <- randomForest( Churn ~ ., data = training_data, ntree = 500, importance = TRUE)
+
+rf_model
+
+#Evaluating the random forest to compare with LDA and GLM
+rf_pred <- predict(rf_model, newdata = testing_data, type = "class")
+
+rf_prob <- predict(rf_model, newdata = testing_data, type = "prob")[, "Yes"]
+
+confusionMatrix(rf_pred, testing_data$Churn, positive = "Yes")
+
+rf_roc <- roc(testing_data$Churn, rf_prob, levels = c("No", "Yes"), direction = "<")
+
+auc(rf_roc)
