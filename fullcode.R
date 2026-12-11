@@ -265,3 +265,14 @@ legend("bottomright", lwd = 2,
                   sprintf("Random Forest (AUC = %.3f)",  auc(rf_roc)),
                   sprintf("Neural Network (AUC = %.3f)", auc(nn_roc))))
 dev.off()
+
+
+
+#neural network training figure
+ggplot2::ggsave("results/figures/nn_training_history.png",
+                plot(history), width = 7, height = 5, dpi = 130)
+
+#random forest figure
+png("results/figures/rf_importance.png", width = 900, height = 700, res = 130)
+varImpPlot(rf_model, n.var = 10, main = "Random forest: top 10 predictors")
+dev.off()
