@@ -1,0 +1,5 @@
+"Model","Accuracy","Sensitivity","Specificity","Balanced_Accuracy","AUC"
+"GLM",0.8059,0.5268,0.9066,0.7167,0.8489
+"LDA",0.804,0.55,0.8956,0.7228,0.8404
+"Random Forest",0.803,0.4839,0.9182,0.701,0.8426
+"Neural Network",0.8026,0.4804,0.9188,0.6996,0.8411
